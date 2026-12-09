@@ -7,23 +7,13 @@
 .claude/
 .positai
 
-# {targets} cache (rebuilt by targets::tar_make())
+# {targets} caches (rebuilt by targets::tar_make())
 _targets/
 
-# LaTeX build files (the compiled paper/main_paper.pdf is versioned)
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.synctex.gz
+# Essay 1: MapBiomas rasters (fetched by essay1/data/raw/mapbiomas/download_mapbiomas.R) and generated maps
+essay1/data/raw/mapbiomas/*.tif
+essay1/paper/
 
-# External raster data, too large for the repository (see data/README.md)
-data/raw/mapbiomas/*.tif
-
-# Local files that are not part of the replication package
-/_archive/
-/ABOUT/
+# Essay 2: raw data (not distributed) and generated tables and figures
+essay2/data/
+essay2/output/
