@@ -6,7 +6,7 @@
 #
 # Source: MapBiomas Brasil, Collection 9, annual land cover and land use
 #         https://brasil.mapbiomas.org/en/colecoes-mapbiomas/
-# Run from the repository root:  Rscript data/raw/mapbiomas/download_mapbiomas.R
+# Run from the `essay1/` folder:  Rscript data/raw/mapbiomas/download_mapbiomas.R
 
 library(terra)
 

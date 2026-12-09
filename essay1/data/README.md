@@ -38,7 +38,7 @@ The urban land-cover outcome (Table 8, column 4 of the paper) uses MapBiomas Col
 source("data/raw/mapbiomas/download_mapbiomas.R")
 ```
 
-from the repository root to read only the Federal District window from the public MapBiomas bucket (about 1 MB per year) and save it as `data/raw/mapbiomas/2000.tif` and `2010.tif`. The files come from `https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection_9/lclu/coverage/brasil_coverage_<year>.tif`.
+from the `essay1/` folder to read only the Federal District window from the public MapBiomas bucket (about 1 MB per year) and save it as `data/raw/mapbiomas/2000.tif` and `2010.tif`. The files come from `https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection_9/lclu/coverage/brasil_coverage_<year>.tif`.
 
 ## Analysis dataset (`data/processed/`)
 
