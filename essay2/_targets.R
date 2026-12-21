@@ -102,7 +102,7 @@ list(
                                                   pattern = "\\.tif$", full.names = TRUE), format = "file"),
   # chuva forte: média 1991–2020 da maior chuva em uma pêntada no ano (mm), agregada ao município antes do índice
   tar_target(chuva_forte_sul, chuva_forte(arquivos_chirps_pentadas, geo_sul)),
-  # trechos de drenagem da BHO 2017 (ANA, 1:50.000), a mesma base de W^hydro
+  # trechos de drenagem da BHO 2017 (ANA, 50k: rios com 50 km2 ou mais de area drenada), a mesma base de W^hydro
   tar_target(arquivo_bho_trechos,
              dados("Base Hidrografica - Trechos/Base_Hidrográfica_Ottocodificada_2017_50K_-_trecho_de_drenagem.shp"),
              format = "file"),
@@ -180,6 +180,22 @@ list(
   # outros cortes de tratamento (10%, 15%, 20%), com as covariáveis da principal
   tar_target(fig_rob_cortes, figura_robustez_cortes(painel_psm, base_psm_risco, att_principal,
                                                     manuscrito("figuras", "psm_risco", "en")), format = "file"),
+  # escolha do escore só com jan/2021–dez/2022 e teste de pré-tendência fora da amostra (jan/2023–mar/2024),
+  # sugestão do Sandy (17/dez); R/15_validacao_periodo.R
+  tar_target(validacao_periodo_grade, validacao_periodo(painel_psm, base_psm_risco, sub_todos_psm_risco)),
+  tar_target(validacao_periodo_res, validacao_resumo(painel_psm, base_psm_risco, validacao_periodo_grade)),
+  tar_target(fig_validacao_periodo, figura_validacao_periodo(validacao_periodo_res, manuscrito("figuras", "psm_risco", "en")),
+             format = "file"),
+
+  # --- Heterogeneidade: mesmos pares da especificação principal, tratados divididos pela mediana de uma
+  # característica anterior à enchente; R/16_heterogeneidade.R ---
+  tar_target(het_urbanizacao, heterogeneidade_psm(painel_psm, base_psm_risco, censo2022, "urbano")),
+  tar_target(fig_het_urbanizacao, figura_heterogeneidade(het_urbanizacao, painel_psm, base_psm_risco, att_principal,
+             manuscrito("figuras", "psm_risco", "en"), "het_urbanizacao_es_en.pdf",
+             c(acima = "More urbanized", abaixo = "Less urbanized"), "Urbanization group"), format = "file"),
+  tar_target(het_setores, heterogeneidade_setores(painel_psm, base_psm_risco, censo2022)),
+  tar_target(fig_het_setores, figura_heterogeneidade_setores(het_setores, painel_psm, base_psm_risco, att_principal,
+             manuscrito("figuras", "psm_risco", "en"), "het_setores_es_en.pdf"), format = "file"),
 
   # --- Spillover: municípios do RS com menos de 5% do território inundado contra doadores de SC e PR,
   # com o mesmo método da especificação principal (só mudam os tratados e, por consequência, os pares) ---
@@ -187,3 +203,4 @@ list(
   tar_target(fig_spillover, figura_spillover(spillover, manuscrito("figuras", "psm_risco", "en")), format = "file")
 
 )
+

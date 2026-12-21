@@ -80,11 +80,14 @@ Evidence that local economies recover from disasters within a few years comes mo
 | Figure 1: official classification and physical exposure | `6_exposicao.R` | `fig_exposicao_classificacao_en` |
 | Table 1: balance before and after matching | `10_risco_psm.R`, `11_slides_controles.R` | `sub_todos_psm_risco`, `tab_slides_controles` |
 | Figure 2: flood effects on formal employment | `11_slides_controles.R` | `att_principal`, `fig_slides_controles` |
-| Figure 3: alternative covariates in the propensity score | `12_robustez.R` | `rob_cov`, `fig_rob_cov_logicas` |
-| Figure 4: standard-error clustering level | `12_robustez.R` | `rob_cluster`, `fig_rob_cluster` |
-| Figure 5: seasonal adjustment | `12_robustez.R` | `rob_saz`, `fig_rob_saz` |
-| Figure 6: treatment cutoff | `12_robustez.R` | `fig_rob_cortes` |
-| Figure 7: spillover effects | `13_spillover.R` | `spillover`, `fig_spillover` |
+| Figure 3: out-of-sample pre-trends | `15_validacao_periodo.R` | `validacao_periodo_res`, `fig_validacao_periodo` |
+| Figure 4: alternative covariates in the propensity score | `12_robustez.R` | `rob_cov`, `fig_rob_cov_logicas` |
+| Figure 5: standard-error clustering level | `12_robustez.R` | `rob_cluster`, `fig_rob_cluster` |
+| Figure 6: seasonal adjustment | `12_robustez.R` | `rob_saz`, `fig_rob_saz` |
+| Figure 7: treatment cutoff | `12_robustez.R` | `fig_rob_cortes` |
+| Figure 8: heterogeneity by urbanization | `16_heterogeneidade.R` | `het_urbanizacao`, `fig_het_urbanizacao` |
+| Figure 9: heterogeneity by production structure | `16_heterogeneidade.R` | `het_setores`, `fig_het_setores` |
+| Figure 10: spillover effects | `13_spillover.R` | `spillover`, `fig_spillover` |
 | Table A.1: best propensity scores | `10_risco_psm.R`, `11_slides_controles.R` | `sub_todos_psm_risco`, `tab_slides_controles` |
 
 Scripts `1_dados.R`, `4_efeito_medio.R`, `5_canal_hidrologico.R` and `7_psm.R` read the data and build the monthly employment panel; `10_risco_psm.R` builds the flood-risk score and the matching.

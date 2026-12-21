@@ -127,7 +127,7 @@ solo_hysogs <- function(arquivo_hysogs, geo_sul) {
 }
 
 # Distância ao rio: média, sobre o território do município, da distância ao trecho de drenagem mais
-# próximo com área drenada (NUAREAMONT, BHO 2017 da ANA, 1:50.000) acima do limiar, em km. Limiar
+# próximo com área drenada (NUAREAMONT, BHO 2017 50k da ANA, só rios com 50 km² ou mais) acima do limiar, em km. Limiar
 # principal de 20 mil km²; 1 mil e 5 mil km² como robustez. Grade de 1 km em SIRGAS 2000 / Brazil
 # Polyconic (a BHO vem em Pseudo-Mercator, que estica as distâncias). Os trechos vêm de uma janela
 # 300 km maior que os três estados, para que o rio mais próximo possa estar em outro estado. A
@@ -155,7 +155,7 @@ distancia_rio <- function(arquivo_trechos, geo_sul, limiares = c(20000, 5000, 10
 # versão exploratória de 22/out:
 #   - mar = células sem altitude no ANADEM (saída da água); Lagoa dos Patos, Mirim, Guaíba, Saco de Tapes e
 #     Lagoa do Casamento entram como canal (nível de base);
-#   - os trechos (1:50.000) não coincidem com o talvegue do relevo: o canal dos rios >= 1.000 km² e das
+#   - os trechos (BHO 2017 50k) não coincidem com o talvegue do relevo: o canal dos rios >= 1.000 km² e das
 #     lagunas, alargado para 3 células, é rebaixado em 30 m antes de abrir as depressões (WhiteboxTools,
 #     BreachDepressions com incremento de 0,0001 nas áreas planas) e os 30 m são descontados fora do canal depois;
 #   - onde a água chega ao mar sem passar por um rio principal, o nível de base é o mar (HAND = altitude).
