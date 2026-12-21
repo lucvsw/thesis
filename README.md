@@ -8,10 +8,10 @@ Ph.D. thesis, qualification version (December 2026) · **[Read the thesis (PDF)]
 
 This repository contains the thesis manuscript and the R code that produces the tables, figures and numbers in it. The thesis has two independent essays, each with its own `{targets}` pipeline. The front matter, general introduction and concluding remarks are in Portuguese; the two essays are in English.
 
-| | Essay | Code |
-|---|---|---|
-| 1 | Subways and Local Income Growth: Evidence from Brasília | [`essay1/`](essay1) |
-| 2 | The Impact of the 2024 Rio Grande do Sul Floods on Formal Employment: Local Effects and Spatial Spillovers | [`essay2/`](essay2) |
+| | Essay | Paper | Code |
+|---|---|---|---|
+| 1 | Subways and Local Income Growth: Evidence from Brasília | [PDF](essay1/paper.pdf) | [`essay1/`](essay1) |
+| 2 | The Impact of the 2024 Rio Grande do Sul Floods on Formal Employment: Local Effects and Spatial Spillovers | [PDF](essay2/paper.pdf) | [`essay2/`](essay2) |
 
 ## Essay 1 · Subways and Local Income Growth: Evidence from Brasília
 
@@ -99,11 +99,13 @@ Scripts `1_dados.R`, `4_efeito_medio.R`, `5_canal_hidrologico.R` and `7_psm.R` r
 ├── README.md
 ├── thesis.pdf            Thesis manuscript
 ├── essay1/               Essay 1 (subway and income)
+│   ├── paper.pdf         Essay 1 as a standalone paper
 │   ├── _targets.R        {targets} pipeline
 │   ├── R/                Pipeline functions, numbered by stage
 │   ├── data/             Raw inputs and the analysis dataset
 │   └── essay1.Rproj
 └── essay2/               Essay 2 (floods and formal employment)
+    ├── paper.pdf         Essay 2 as a standalone paper
     ├── _targets.R        {targets} pipeline
     ├── R/                Pipeline functions, numbered by stage
     ├── download/         Scripts that fetch the public raw data
